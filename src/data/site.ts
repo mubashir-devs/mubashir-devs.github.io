@@ -35,17 +35,9 @@ export const github = {
   /** How long (ms) cached API responses are served without re-checking GitHub. */
   cacheTtlMs: 30 * 60 * 1000,
   /**
-   * Shown when a repo has no description on GitHub. Setting the description on GitHub
-   * (repo → ⚙ About) always takes precedence. Keys are repo names, case-insensitive.
+   * Optional text shown only when a repo has no description on GitHub, e.g.
+   * { MyRepo: 'Short summary' }. Prefer setting the description on GitHub (repo → ⚙ About),
+   * which always takes precedence. Keys are repo names, case-insensitive.
    */
-  descriptionFallbacks: {
-    ShopSphere:
-      'E-commerce REST API (FastAPI, PostgreSQL, Redis, Celery, Stripe) with rotating refresh tokens and reuse detection, Argon2id hashing, row-locked inventory reservations, idempotent checkout and signed payment webhooks.',
-    LanSync:
-      'Peer-to-peer LAN file sync in C++ and Qt 6 / QML with mutual-TLS pairing (TLS 1.3), version vectors, chunked resumable transfers, SHA-256 verification and conflict handling.',
-    WakePilot:
-      'Single-binary Wake-on-LAN manager in Go with a REST API, embedded React dashboard, SQLite storage, subnet-aware broadcast resolution and availability monitoring.',
-    'linux-server-monitor':
-      'Server health monitoring in Bash with systemd and cron: deduplicated email and webhook alerts, TXT/HTML/CSV reports and verified rotated backups. 157 tests, ShellCheck clean.',
-  } as Record<string, string>,
+  descriptionFallbacks: {} as Record<string, string>,
 }
