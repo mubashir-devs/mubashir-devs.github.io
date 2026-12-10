@@ -1,14 +1,45 @@
-import { Code2, Cloud, Database, LayoutTemplate, Server, Wrench, type LucideIcon } from 'lucide-react'
+import { Cloud, Code2, Database, LayoutTemplate, Plug, Server, ShieldCheck, Video, Wrench, type LucideIcon } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 
 const categories: { title: string; icon: LucideIcon; skills: string[] }[] = [
-  { title: 'Programming Languages', icon: Code2, skills: ['C++ (17/20)', 'Go', 'Python', 'JavaScript', 'SQL', 'Bash', 'PowerShell'] },
-  { title: 'Frontend Development', icon: LayoutTemplate, skills: ['Vue.js', 'Quasar', 'HTML', 'CSS', 'Qt', 'Responsive UI', 'Embedded web UIs'] },
-  { title: 'Backend Development', icon: Server, skills: ['Django', 'HTTP/HTTPS APIs', 'WebSockets', 'NATS', 'JWT & RBAC', 'SSL/TLS · mTLS · DTLS', 'Multithreaded services'] },
-  { title: 'Databases', icon: Database, skills: ['PostgreSQL', 'SQLite', 'SQL', 'JSON', 'Protocol Buffers', 'MsgPack'] },
-  { title: 'Developer Tools', icon: Wrench, skills: ['Git', 'GitHub', 'Bitbucket', 'CMake', 'vcpkg', 'QMake / MSBuild', 'JIRA'] },
-  { title: 'Cloud & DevOps', icon: Cloud, skills: ['Jenkins CI/CD', 'MSI / DEB / RPM / PKG packaging', 'Cloud control planes', 'Load testing', 'Release engineering'] },
+  { title: 'Programming Languages', icon: Code2, skills: ['Python', 'Go', 'TypeScript', 'JavaScript', 'C++ (17/20)', 'SQL', 'Bash', 'PowerShell'] },
+  {
+    title: 'Frontend & Mobile',
+    icon: LayoutTemplate,
+    skills: ['React', 'Vite', 'Tailwind CSS', 'Radix UI', 'TanStack Query', 'Zod', 'Vue.js', 'Quasar', 'Qt / QML', 'React Native', 'Expo'],
+  },
+  {
+    title: 'Backend & APIs',
+    icon: Server,
+    skills: ['FastAPI', 'Django / DRF', 'NestJS', 'Express', 'Node.js', 'Pydantic', 'Prisma ORM', 'REST', 'WebSockets', 'OpenAPI', 'Celery', 'asio'],
+  },
+  { title: 'Databases & Messaging', icon: Database, skills: ['PostgreSQL', 'Supabase', 'Redis', 'SQLite', 'NATS', 'Protocol Buffers', 'MsgPack'] },
+  {
+    title: 'Security & Identity',
+    icon: ShieldCheck,
+    skills: ['JWT', 'OAuth 2.0', 'RBAC & dynamic ACLs', 'Refresh-token rotation', 'Signed URLs', 'Argon2 / bcrypt', 'TLS · mTLS · DTLS', 'SSH', 'WireGuard', 'OWASP remediation'],
+  },
+  {
+    title: 'Video & AI',
+    icon: Video,
+    skills: ['MediaMTX', 'RTSP', 'HLS', 'WebRTC', 'FFmpeg', 'GStreamer', 'ONVIF', 'NVR / DVR', 'OpenCV', 'PyTorch', 'YOLO', 'OCR'],
+  },
+  {
+    title: 'Cloud & DevOps',
+    icon: Cloud,
+    skills: ['Docker', 'Docker Compose', 'GitHub Actions', 'Jenkins CI/CD', 'Nginx', 'AWS (S3, EC2)', 'DigitalOcean', 'Cloudflare Workers', 'systemd', 'Linux admin'],
+  },
+  {
+    title: 'Developer Tools & Testing',
+    icon: Wrench,
+    skills: ['Git', 'CMake', 'vcpkg', 'PyInstaller', 'Expo EAS', 'MSI / DEB / RPM / PKG', 'pytest', 'Jest', 'Vitest', 'Playwright', 'ShellCheck', 'ESLint'],
+  },
+  {
+    title: 'Integrations',
+    icon: Plug,
+    skills: ['Stripe', 'Twilio', 'Brevo', 'Nodemailer', 'Firebase Cloud Messaging', 'Sentry', 'OpenAI API', 'MaxMind GeoIP'],
+  },
 ]
 
 export function Skills() {

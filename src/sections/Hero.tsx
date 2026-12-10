@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Download, MapPin } from 'lucide-react'
 import { site } from '../data/site'
-import { GithubIcon, LinkedinIcon } from '../components/Icons'
+import { GithubIcon, LinkedinIcon, UpworkIcon } from '../components/Icons'
 
 export function Hero() {
   return (
@@ -45,6 +45,9 @@ export function Hero() {
             </a>
             <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="grid h-11 w-11 place-items-center rounded-full border border-line text-zinc-300 transition-colors hover:border-accent/50 hover:text-white">
               <LinkedinIcon className="h-5 w-5" />
+            </a>
+            <a href={site.upwork} target="_blank" rel="noreferrer" aria-label="Upwork profile" className="grid h-11 w-11 place-items-center rounded-full border border-line text-zinc-300 transition-colors hover:border-accent/50 hover:text-white">
+              <UpworkIcon className="h-5 w-5" />
             </a>
           </div>
         </motion.div>

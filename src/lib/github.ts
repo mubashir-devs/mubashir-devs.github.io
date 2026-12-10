@@ -124,6 +124,7 @@ export function toProjects(repos: Repo[]): Project[] {
     .map((r) => ({
       ...r,
       topics: r.topics ?? [],
+      description: r.description?.trim() || fallbackDescription(r.name),
       featured: (r.topics ?? []).includes(github.featuredTopic),
       liveUrl: normalizeUrl(r.homepage),
     }))
@@ -131,6 +132,23 @@ export function toProjects(repos: Repo[]): Project[] {
       if (a.featured !== b.featured) return a.featured ? -1 : 1
       return Date.parse(b.pushed_at) - Date.parse(a.pushed_at)
     })
+}
+
+/** Snapshot written at deploy time by scripts/snapshot-repos.mjs. */
+async function loadSnapshot(): Promise<Repo[] | null> {
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}repos.json`)
+    if (!res.ok) return null
+    const data = (await res.json()) as Repo[]
+    return Array.isArray(data) && data.length > 0 ? data : null
+  } catch {
+    return null
+  }
+}
+
+function fallbackDescription(name: string): string | null {
+  const key = Object.keys(github.descriptionFallbacks).find((k) => k.toLowerCase() === name.toLowerCase())
+  return key ? github.descriptionFallbacks[key] : null
 }
 
 function normalizeUrl(url: string | null): string | null {
@@ -162,6 +180,8 @@ export async function fetchProjects(): Promise<FetchResult> {
   } catch (err) {
     // Degrade gracefully: show the last known data rather than an error page.
     if (cached) return { projects: toProjects(cached.data), stale: true }
+    const snapshot = await loadSnapshot()
+    if (snapshot) return { projects: toProjects(snapshot), stale: true }
     throw err instanceof GitHubError ? err : new GitHubError('network', 'Something went wrong while loading repositories.')
   }
 }

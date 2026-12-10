@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mubashir Ali</title>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>
+@page{size:A4;margin:0.5in 0.55in}
+*{box-sizing:border-box}
+body{font-family:Carlito,Lato,Calibri,sans-serif;font-size:10pt;line-height:1.32;color:#111;margin:0}
+h1{font-size:21pt;margin:0 0 2px}
+.title{font-weight:700;font-size:11pt;margin:0 0 3px}
+.contact{font-size:9.5pt}
+a{color:inherit;text-decoration:none}
+h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.3px;margin:10px 0 4px;padding-bottom:2px;border-bottom:1.2px solid #111;break-after:avoid}
+p{margin:0 0 2px}
+.skills p{margin:0 0 1.5px}
+h3{font-size:10pt;margin:6px 0 1px;break-after:avoid}
+.sub{font-style:italic;margin:2px 0 1px;break-after:avoid}
+ul{margin:0;padding-left:16px}
+li{margin:0 0 1.5px}
+</style></head><body>
+<h1>Mubashir Ali</h1>
+<div class="title">Senior Software Engineer</div>
+<div class="contact">Lahore, Pakistan | <a href="mailto:mubashir.devs@gmail.com">mubashir.devs@gmail.com</a> | +92 309 4451768<br>
+<a href="https://www.linkedin.com/in/mubashirdevs/">linkedin.com/in/mubashirdevs</a> | <a href="https://github.com/mubashir-devs">github.com/mubashir-devs</a> | <a href="https://mubashir-devs.github.io/">mubashir-devs.github.io</a></div>
+
+<h2>Professional Summary</h2>
+<p>Senior Software Engineer with 5+ years of experience building secure, distributed systems across remote-access, Zero Trust security and AI video-surveillance products. Works end to end: Python (FastAPI, Django), Go, Node.js (NestJS) and C++ backends; React, Vue.js and React Native front ends; edge devices and cross-platform agents; PostgreSQL, Redis and SQLite data layers; and Docker, GitHub Actions and Jenkins delivery. Recently owned a reverse SSH tunnel feature for a remote monitoring and management (RMM) platform and led security remediation and edge-device (headless box, multi-channel NVR/DVR recorder) work across a multi-repository video platform. Mentors engineers, leads code reviews and works closely with QA, DevOps and Product.</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+<p><b>Languages:</b> Python, Go, TypeScript, JavaScript, C++ (C++17/20), SQL, Bash, PowerShell, HTML, CSS</p>
+<p><b>Backend and APIs:</b> FastAPI, Django, Django REST Framework, NestJS, Express, Node.js, Uvicorn, Pydantic, Prisma ORM, REST APIs, WebSockets, Swagger / OpenAPI, Celery, Jinja2, asio</p>
+<p><b>Frontend and Mobile:</b> React, Vite, Tailwind CSS, Radix UI, TanStack Query, React Hook Form, Zod, i18next, Recharts, hls.js, Vue.js, Quasar, Qt / QML, React Native, Expo, React Navigation, pywebview</p>
+<p><b>Databases and Messaging:</b> PostgreSQL, Supabase, Redis, SQLite, NATS, JSON, Protocol Buffers, MsgPack</p>
+<p><b>Security and Identity:</b> JWT, OAuth 2.0, Google Sign-In, Sign in with Apple, Firebase Auth, Passport.js, RBAC, dynamic ACLs, server-side sessions and refresh-token rotation, signed URLs, bcrypt / Argon2, Helmet, rate limiting, CORS hardening, SSL/TLS, mTLS, DTLS, SSH, WireGuard VPN, OWASP vulnerability remediation, dependency auditing</p>
+<p><b>Video and AI:</b> MediaMTX, RTSP, HLS, WebRTC, FFmpeg, GStreamer, ONVIF / WS-Discovery, NVR / DVR integration, H.264 / H.265, OpenCV, PyTorch, Ultralytics YOLO, Supervision, OCR (EasyOCR, PaddleOCR, RapidOCR / ONNX Runtime)</p>
+<p><b>Cloud and DevOps:</b> Docker, Docker Compose, GitHub Actions, Jenkins CI/CD, Nginx, AWS (S3, EC2), DigitalOcean, RunPod (GPU), Cloudflare Workers, systemd, PM2, Linux administration, Git, GitHub, Bitbucket</p>
+<p><b>Integrations:</b> Stripe, Twilio, Brevo, Nodemailer, Firebase Cloud Messaging / push notifications, Sentry, OpenAI API, MaxMind GeoIP</p>
+<p><b>Build and Packaging:</b> CMake, vcpkg, QMake, MSBuild, Make, PyInstaller, Inno Setup, Expo EAS, MSI / DEB / RPM / PKG installers</p>
+<p><b>Testing and Practices:</b> pytest, Jest, Vitest, Supertest, Playwright, unit / integration / load testing, ShellCheck, ESLint, Prettier, code review, architecture documentation, JIRA, Agile / Scrum</p>
+</div>
+
+<h2>Professional Experience</h2>
+<h3>Senior Software Engineer | Gigalabs (Pvt.) Ltd., Lahore</h3>
+<div class="sub">Remote Monitoring and Management (RMM) Platform: Reverse SSH Tunnel Feature</div>
+<ul>
+<li>Primary technical owner of a reverse SSH tunnel feature across the RMM stack: Django REST backend, Go endpoint agent, Go tunnel server, Vue.js / Quasar web UI and the documentation site.</li>
+<li>Designed the end-to-end architecture giving users RDP, SSH, VNC and custom TCP access to managed machines without exposing inbound ports.</li>
+<li>Built SSH-over-WebSocket transport, JWT-authenticated agent connections, dynamic ACL and role-based enforcement, and secure session management.</li>
+<li>Integrated NATS messaging for tunnel lifecycle management, with reconnection, fault-recovery and agent/server state synchronization logic.</li>
+<li>Wrote the feature's architecture and user documentation.</li>
+</ul>
+<div class="sub">AI Video Surveillance Platform: Security, Edge Devices and Recorders</div>
+<ul>
+<li>Led a security remediation effort across seven repositories (FastAPI and NestJS APIs, orchestrator, AI inference service, React web app, React Native mobile app and Python edge agent), merged into develop.</li>
+<li>Fixed authentication and authorization flaws: secure-by-default API routes, server-side sessions with refresh-token reuse detection, Google ID-token audience checks, organization-scoped access, and role-based UI permissions.</li>
+<li>Closed data-exposure risks: path traversal in recording/HLS routes, signed video playback URLs, password-hash and credential leaks, permissive CORS, anonymous MediaMTX reads, single-use bootstrap tokens and service-key authentication between services.</li>
+<li>Upgraded vulnerable dependencies (pip and pnpm audits), added input validation returning correct 4xx codes, and expanded pytest, Jest and Vitest coverage in GitHub Actions CI.</li>
+<li>Built headless edge-box integration: encrypted device authentication, ONVIF/LAN camera discovery, headless camera and NVR channel registration, HTTPS video ingest when RTSP is blocked, bandwidth measurement, and encrypted camera backup/restore onto replacement boxes.</li>
+<li>Implemented device and camera offline/back-online alerts via email and push notifications, camera login-failure alerts, and WireGuard VPN tunnel recovery with IP-pool exhaustion fixes.</li>
+<li>Delivered multi-channel NVR/DVR recorder support: recorders and channels as cameras with permanent UUIDs, per-channel commands, an onboarding wizard and per-channel management in the edge UI and React web app.</li>
+</ul>
+<h3>Senior Software Engineer | Ebryx (Pvt.) Ltd., Lahore</h3>
+<ul>
+<li>Led development of endpoint security capabilities for a Zero Trust Network Access (ZTNA) platform on Windows, Linux and macOS.</li>
+<li>Delivered authentication, onboarding and identity features integrated with a cloud control plane, including Google Authentication.</li>
+<li>Designed and implemented auto-update infrastructure and built a native Wake-on-LAN feature from scratch.</li>
+<li>Led design discussions and code reviews; proposed and drove refactors of legacy code.</li>
+<li>Mentored junior and mid-level engineers; acted as technical liaison between QA, DevOps and Product in sprint planning and estimation.</li>
+<li>Led initiatives to expand unit and integration test coverage and internal audits of code quality, dependencies and license compliance.</li>
+</ul>
+<h3>Software Engineer | Ebryx (Pvt.) Ltd., Lahore</h3>
+<ul>
+<li>Developed cross-platform C++ endpoint agent components: process monitoring, device inventory, device posture validation and firewall-based policy enforcement.</li>
+<li>Built secure networking with SSL/TLS, mTLS, DTLS, custom TCP/UDP protocols (asio) and HTTP/HTTPS; used packet and traffic analysis to debug reliability issues.</li>
+<li>Applied thread-safe designs (mutexes, locks, thread-safe queues) and ran load tests to remove throughput bottlenecks.</li>
+<li>Maintained CMake, QMake, Make and MSBuild builds with vcpkg; set up Jenkins pipelines producing MSI, DEB, RPM and PKG installers.</li>
+<li>Built web tools and embedded web UIs with HTML, CSS and JavaScript, and Qt desktop interfaces.</li>
+</ul>
+
+<h2>Personal Projects (<a href="https://github.com/mubashir-devs">github.com/mubashir-devs</a>)</h2>
+<ul>
+<li><b><a href="https://github.com/mubashir-devs/ShopSphere">ShopSphere</a></b> (Python, FastAPI, PostgreSQL, Redis, Celery, Stripe, Docker): e-commerce REST API with rotating refresh tokens and reuse detection, Argon2id hashing, row-locked inventory reservations, idempotent checkout and signed payment webhooks.</li>
+<li><b><a href="https://github.com/mubashir-devs/LanSync">LanSync</a></b> (C++, Qt 6 / QML, TLS 1.3): peer-to-peer LAN file sync with mutual-TLS pairing, version vectors, chunked resumable transfers, SHA-256 verification and conflict handling.</li>
+<li><b><a href="https://github.com/mubashir-devs/WakePilot">WakePilot</a></b> (Go, React, SQLite): single-binary Wake-on-LAN manager with REST API, embedded dashboard, subnet-aware broadcast resolution and availability monitoring.</li>
+<li><b><a href="https://github.com/mubashir-devs/linux-server-monitor">Linux Server Monitor</a></b> (Bash, systemd, cron): server health monitoring with deduplicated alerts (email, webhook), TXT/HTML/CSV reports and verified rotated backups; 157 tests, ShellCheck clean.</li>
+</ul>
+
+<h2>Education</h2>
+<p><b>B.S. Computer Science</b>, University of Engineering and Technology (UET), Lahore | 09/2018 – 08/2022 | CGPA 3.313 / 4.0</p>
+
+<h2>Certifications and Honors</h2>
+<ul>
+<li>AI Fluency Framework &amp; Foundations, Certificate of Completion</li>
+<li>Annual Best Performer (2025, 2024); Quarterly Best Performer (2023); Quarterly Performer (2022)</li>
+</ul>
+</body></html>

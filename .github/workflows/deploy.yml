@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Rebuild nightly so the static HTML/SEO shell stays fresh. (Projects are
-  # fetched live in the browser, so this is optional.)
+  # Rebuild nightly so the fallback repo snapshot stays fresh. (Projects are
+  # fetched live in the browser; the snapshot is only used if that fails.)
   schedule:
     - cron: '0 3 * * *'
 
@@ -28,6 +28,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Snapshot repos (fallback for rate-limited visitors)
+        run: npm run snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run build
       # GitHub Pages serves 404.html for unknown URLs; reuse the SPA shell.
       - run: cp dist/index.html dist/404.html

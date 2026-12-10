@@ -20,7 +20,8 @@ npm run preview    # serve the production build locally
 | GitHub username, exclusion list, topic names, cache TTL | [src/data/site.ts](src/data/site.ts) (`github`) |
 | Skills | [src/sections/Skills.tsx](src/sections/Skills.tsx) |
 | Experience / education | [src/sections/Experience.tsx](src/sections/Experience.tsx) |
-| Resume PDF | [public/Mubashir_Ali.pdf](public/Mubashir_Ali.pdf) (keep the root copy in sync) |
+| Repo descriptions shown when GitHub has none | `github.descriptionFallbacks` in [src/data/site.ts](src/data/site.ts) |
+| Resume | Edit [resume/Mubashir_Ali.html](resume/Mubashir_Ali.html), then regenerate the PDF (below) |
 
 ## How the Projects section works
 
@@ -37,7 +38,8 @@ so no secrets live in the frontend. A new public repo appears on the next visit 
 - **Exclude by name:** add to `github.excludeRepos` in `src/data/site.ts`. Forks are hidden by default (`excludeForks`).
 - **Caching & rate limits:** responses are cached in `localStorage` for 30 min and revalidated with ETags
   (304 responses don't count against the limit). The unauthenticated limit is 60 requests/hour per visitor IP. If GitHub
-  is unreachable or rate-limited, last known data is shown with a notice; otherwise a friendly error with retry.
+  is unreachable or rate-limited, the visitor's last cached data is shown, else a snapshot (`public/repos.json`) saved by the
+  deploy workflow (refreshed on every deploy and nightly); a friendly error with retry is the last resort.
 
 ## Deploy to GitHub Pages (free)
 
@@ -57,3 +59,11 @@ if you ever host it as a project repo, change `base` in [vite.config.ts](vite.co
 
 With no setup, submitting opens the visitor's email client addressed to you. To receive messages directly, create a free
 form at [formspree.io](https://formspree.io) and paste its URL into `formEndpoint` in `src/data/site.ts`.
+
+## Regenerating the resume PDF
+
+```bash
+google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=10000 \
+  --print-to-pdf=Mubashir_Ali.pdf "file://$PWD/resume/Mubashir_Ali.html"
+cp Mubashir_Ali.pdf public/Mubashir_Ali.pdf
+```

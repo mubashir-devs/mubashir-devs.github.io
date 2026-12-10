@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { CheckCircle2, Mail, Send } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { GithubIcon, LinkedinIcon } from '../components/Icons'
+import { GithubIcon, LinkedinIcon, UpworkIcon } from '../components/Icons'
 import { site } from '../data/site'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
@@ -41,14 +41,15 @@ export function Contact() {
 
   const links = [
     { href: `mailto:${site.email}`, label: 'Email', value: site.email, icon: <Mail size={18} aria-hidden="true" /> },
-    { href: site.linkedin, label: 'LinkedIn', value: 'mubashir-ali-26471a2b4', icon: <LinkedinIcon className="h-[18px] w-[18px]" /> },
+    { href: site.linkedin, label: 'LinkedIn', value: 'in/mubashirdevs', icon: <LinkedinIcon className="h-[18px] w-[18px]" /> },
     { href: site.github, label: 'GitHub', value: 'mubashir-devs', icon: <GithubIcon className="h-[18px] w-[18px]" /> },
+    { href: site.upwork, label: 'Upwork', value: 'Hire me on Upwork', icon: <UpworkIcon className="h-[18px] w-[18px]" /> },
   ]
 
   return (
     <section id="contact" className="mx-auto max-w-6xl px-5 py-24">
       <SectionHeading eyebrow="Contact" title="Let's build something together">
-        Open to senior engineering roles and interesting projects. The fastest way to reach me is email.
+        Open to senior engineering roles and freelance projects. Reach me by email, or hire me directly on Upwork.
       </SectionHeading>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">

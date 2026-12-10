@@ -145,7 +145,7 @@ export function Projects() {
         <>
           {state.stale && (
             <p className="mb-6 inline-flex items-center gap-2 rounded-lg border border-amber-400/20 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
-              <WifiOff size={13} aria-hidden="true" /> GitHub is unreachable right now — showing recently saved data.
+              <WifiOff size={13} aria-hidden="true" /> Live data from GitHub is unavailable right now — showing a recent snapshot.
             </p>
           )}
 
